@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Qatar National Day × winter season theme
+   An additive layer: it adds a ribbon, a sadu-weave divider and scroll motion.
+   It must not restyle the brand's own components — every rule here is scoped
+   to .qnd-* so the underlying site keeps its own look.
+
+   --qnd-brand is set per site in the <html data-qnd-brand> block below.
+   ========================================================================== */
+
+:root {
+    --qnd-maroon: #8A1538;
+    --qnd-maroon-deep: #5E0E26;
+    --qnd-white: #FFFFFF;
+    --qnd-sand: #F3E9DC;
+    --qnd-ribbon-h: 46px;
+}
+
+/* --------------------------------------------------------------------------
+   Top ribbon
+   -------------------------------------------------------------------------- */
+.qnd-ribbon {
+    position: relative;
+    z-index: 9000;
+    background: linear-gradient(100deg, var(--qnd-maroon-deep) 0%, var(--qnd-maroon) 45%, var(--qnd-maroon-deep) 100%);
+    color: var(--qnd-white);
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.qnd-ribbon-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: var(--qnd-ribbon-h);
+    padding: 8px 46px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.qnd-ribbon-text {
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+}
+
+.qnd-ribbon-text .qnd-ar {
+    opacity: 0.85;
+    font-weight: 600;
+    margin-left: 14px;
+}
+
+/* Countdown pills */
+.qnd-count {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.qnd-unit {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 9px;
+    padding: 3px 8px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    min-width: 42px;
+    text-align: center;
+}
+
+.qnd-unit b {
+    font-size: 14px;
+}
+
+.qnd-unit span {
+    opacity: 0.75;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-inline-start: 3px;
+}
+
+/* The ribbon sheen sweeps once every 9s -- slow enough to read as a highlight
+   on the fabric rather than a loading shimmer. */
+.qnd-ribbon-inner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    animation: qnd-sheen 9s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes qnd-sheen {
+    0% { transform: translateX(-160%); }
+    55%, 100% { transform: translateX(360%); }
+}
+
+.qnd-close {
+    position: absolute;
+    inset-inline-end: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.qnd-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Flag edge -- the nine-point serration that separates the maroon from the
+   white on the Qatari flag, hanging below the ribbon.
+   -------------------------------------------------------------------------- */
+.qnd-edge {
+    height: 10px;
+    width: 100%;
+    background-color: var(--qnd-maroon);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpolygon points='0,0 20,0 10,10' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpolygon points='0,0 20,0 10,10' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: 20px 10px;
+    mask-size: 20px 10px;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-reveal -- the site's own sections fade up as they enter the viewport.
+   .qnd-io marks an element as observed; .qnd-in is added when it lands.
+   The no-JS / failed-observer case leaves content visible (opacity defaults to 1
+   until the script opts an element in), so content can never be trapped hidden.
+   -------------------------------------------------------------------------- */
+.qnd-io {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.qnd-io.qnd-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Cards in a row land one after another rather than all at once. */
+.qnd-io[data-qnd-d="1"] { transition-delay: 0.06s; }
+.qnd-io[data-qnd-d="2"] { transition-delay: 0.12s; }
+.qnd-io[data-qnd-d="3"] { transition-delay: 0.18s; }
+.qnd-io[data-qnd-d="4"] { transition-delay: 0.24s; }
+.qnd-io[data-qnd-d="5"] { transition-delay: 0.30s; }
+
+/* --------------------------------------------------------------------------
+   Winter motes -- a slow cool-season drift. Not snow: Doha does not get snow,
+   so these read as faint light specks on a December night, very low contrast.
+   -------------------------------------------------------------------------- */
+.qnd-motes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8000;
+    overflow: hidden;
+}
+
+.qnd-mote {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    animation: qnd-fall linear infinite;
+}
+
+@keyframes qnd-fall {
+    0%   { transform: translate3d(0, -5vh, 0); opacity: 0; }
+    12%  { opacity: var(--qnd-mote-o, 0.5); }
+    88%  { opacity: var(--qnd-mote-o, 0.5); }
+    100% { transform: translate3d(var(--qnd-mote-x, 20px), 105vh, 0); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    .qnd-ribbon-inner {
+        padding: 8px 38px 14px;
+        gap: 8px;
+    }
+
+    .qnd-ribbon-text { font-size: 12.5px; }
+    .qnd-trim { display: none; }
+    .qnd-ar { margin-left: 10px; }
+    .qnd-unit { min-width: 38px; padding: 2px 6px; font-size: 12px; }
+    .qnd-unit b { font-size: 13px; }
+    .qnd-edge { height: 8px; }
+}
+
+/* --------------------------------------------------------------------------
+   Anyone who asks for less motion gets the colours and none of the movement.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .qnd-ribbon-inner::before,
+    .qnd-mote {
+        animation: none !important;
+    }
+
+    .qnd-motes { display: none; }
+
+    .qnd-io {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Nothing seasonal goes on paper.
+   -------------------------------------------------------------------------- */
+@media print {
+    .qnd-ribbon,
+    .qnd-edge,
+    .qnd-motes { display: none !important; }
+    .qnd-io {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
